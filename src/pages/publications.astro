@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationEntry from "../components/PublicationEntry.astro";
+
+const publications = (await getCollection("publications")).sort(
+  (a, b) => b.data.year - a.data.year || (b.data.month ?? 0) - (a.data.month ?? 0),
+);
+---
+
+<BaseLayout title="Publications & Talks" description="Publications, posters, and talks by El-Mehdi Boulaalam.">
+  <h1>Publications &amp; Talks</h1>
+  <p class="page-intro">Research outputs in reverse chronological order.</p>
+  <div class="publication-list">
+    {publications.map((publication) => <PublicationEntry publication={publication} />)}
+  </div>
+</BaseLayout>

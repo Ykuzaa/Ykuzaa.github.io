@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Extreme-event evaluation figure placeholder</title>
+  <desc id="desc">Labelled placeholder for maps and lead-time evaluation plots from the 2026 marine heatwave study.</desc>
+  <rect width="1440" height="900" fill="#f5f5f2"/>
+  <rect x="2" y="2" width="1436" height="896" fill="none" stroke="#b8b8b1" stroke-width="4"/>
+  <text x="720" y="390" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="42" fill="#1c1c1a">TODO: Extreme-event evaluation figure</text>
+  <text x="720" y="460" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" fill="#62625d">OSTIA / GLO12 event maps and forecast skill by lead time</text>
+  <text x="720" y="520" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#62625d">Supply at 1440 × 900 px or larger, 8:5 aspect ratio</text>
+</svg>

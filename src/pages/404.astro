@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" description="The requested page could not be found.">
+  <h1>Page not found</h1>
+  <p class="page-intro">The requested page does not exist or has moved.</p>
+  <p class="text-links"><a href={import.meta.env.BASE_URL}>Return to the home page</a></p>
+</BaseLayout>

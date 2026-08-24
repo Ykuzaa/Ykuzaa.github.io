@@ -1,0 +1,44 @@
+---
+layout: ../layouts/MarkdownLayout.astro
+description: "El-Mehdi Boulaalam applies machine learning to operational ocean forecasting at Mercator Ocean International."
+---
+
+export const base = import.meta.env.BASE_URL;
+
+# El-Mehdi Boulaalam
+
+<p class="affiliation">AI Engineering apprentice, Mercator Ocean International · ModIA double-degree programme, ENSEEIHT and INSA Toulouse</p>
+
+I study how machine-learning forecasting systems represent ocean dynamics, especially when the conditions of greatest scientific and operational interest are rare in their training data. My current work evaluates data-driven ocean forecasts during marine heatwaves and compares their behaviour with physics-based systems across lead times. I also explore neural approaches to super-resolution and contribute evaluation methods and inference tooling that make ocean models easier to assess and use. Across these projects, I am interested in connecting model design with physically meaningful, reproducible evaluation.
+
+<p class="text-links"><span class="todo">TODO: <a href="mailto:TODO@example.com">Email</a></span> · <span class="todo">TODO: <a href="#">GitHub</a></span> · <span class="todo">TODO: <a href="#">Google Scholar</a></span> · <span class="todo">TODO: <a href="#">LinkedIn</a></span> · <span class="todo">TODO: <a href="#">ORCID</a></span></p>
+
+<section class="home-research">
+
+## Research
+
+<div class="research-summary">
+
+### Extreme events in data-driven ocean forecasting
+
+Evaluating whether learned ocean models remain reliable when marine heatwaves move conditions beyond the distributions represented in training data. <a href={`${base}research/#extreme-events`}>Research details</a>
+
+</div>
+
+<div class="research-summary">
+
+### Super-resolution and downscaling of ocean fields
+
+Comparing neural operators, diffusion models, and flow matching through the fine-scale structures they recover from regional ocean fields. <a href={`${base}research/#super-resolution`}>Research details</a>
+
+</div>
+
+<div class="research-summary">
+
+### Evaluation and operational deployment
+
+Building metrics and inference tools that make machine-learning ocean forecasting systems measurable and usable beyond model development. <a href={`${base}research/#operations`}>Research details</a>
+
+</div>
+
+</section>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">El-Mehdi Boulaalam</title>
+  <desc id="desc">Placeholder social sharing image for an academic website about machine learning and operational oceanography.</desc>
+  <rect width="1200" height="630" fill="#fdfdfc"/>
+  <rect x="72" y="72" width="1056" height="486" fill="none" stroke="#d8d8d2" stroke-width="2"/>
+  <text x="120" y="270" font-family="Georgia, Cambria, serif" font-size="68" font-weight="bold" fill="#1c1c1a">El-Mehdi Boulaalam</text>
+  <text x="120" y="350" font-family="Segoe UI, sans-serif" font-size="32" fill="#62625d">Machine learning for operational oceanography</text>
+  <line x1="120" y1="405" x2="340" y2="405" stroke="#075f71" stroke-width="8"/>
+  <text x="120" y="485" font-family="Segoe UI, sans-serif" font-size="22" fill="#764000">TODO: replace Open Graph image</text>
+</svg>
