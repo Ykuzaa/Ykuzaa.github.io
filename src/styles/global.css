@@ -122,11 +122,17 @@ nav {
 nav ul {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-3) var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
+  white-space: nowrap;
+}
+
+nav li {
+  display: flex;
+  align-items: center;
 }
 
 nav a {
