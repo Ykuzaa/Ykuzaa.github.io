@@ -24,6 +24,7 @@ const publications = defineCollection({
         }),
       )
       .default([]),
+    abstract: z.array(z.string()).default([]),
   }),
 });
 

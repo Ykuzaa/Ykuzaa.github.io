@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
-  <title id="title">Ocean super-resolution comparison figure placeholder</title>
-  <desc id="desc">Labelled placeholder for matched outputs from convolutional neural operator, diffusion, and flow-matching models.</desc>
-  <rect width="1440" height="900" fill="#f5f5f2"/>
-  <rect x="2" y="2" width="1436" height="896" fill="none" stroke="#b8b8b1" stroke-width="4"/>
-  <text x="720" y="390" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="42" fill="#1c1c1a">TODO: Super-resolution comparison figure</text>
-  <text x="720" y="460" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" fill="#62625d">Input / target / neural operator / diffusion / flow matching</text>
-  <text x="720" y="520" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#62625d">Supply at 1440 × 900 px or larger, 8:5 aspect ratio</text>
-</svg>

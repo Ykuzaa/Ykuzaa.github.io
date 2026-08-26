@@ -284,8 +284,36 @@ figcaption {
   font-weight: 650;
 }
 
-.todo {
-  color: #764000;
+.publication-abstract {
+  margin-top: var(--space-4);
+}
+
+.publication-abstract summary {
+  color: var(--color-accent);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+.publication-abstract p {
+  color: var(--color-text);
+}
+
+.coursework-group {
+  margin-top: var(--space-7);
+}
+
+.coursework-group + .coursework-group {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.coursework-group li + li {
+  margin-top: var(--space-3);
+}
+
+.course-note {
+  color: var(--color-muted);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
 }

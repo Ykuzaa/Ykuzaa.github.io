@@ -4,8 +4,6 @@ title: Research
 description: "Research on extreme-event forecasting, ocean super-resolution, and operational evaluation by El-Mehdi Boulaalam."
 ---
 
-import Figure from "../components/Figure.astro";
-
 # Research
 
 <p class="page-intro">My research focuses on how data-driven ocean models behave under scientifically important conditions, and on the evaluation and infrastructure needed to use them responsibly.</p>
@@ -14,13 +12,9 @@ import Figure from "../components/Figure.astro";
 
 ## Extreme events in data-driven ocean forecasting
 
-Machine-learning ocean forecasting systems learn from historical reanalyses, in which extreme events are under-represented by construction. This creates a structural blind spot: performance during an event cannot be inferred from average forecast skill alone. I evaluate data-driven systems on the Iberia–Biscay–Ireland and Mediterranean marine heatwave of late spring 2026. I characterise the event using the OSTIA sea-surface-temperature product and GLO12 analyses, detect marine heatwaves at each product's native resolution with the Hobday et al. (2016) method, and score data-driven forecasts and the physics-based GLO12 system against analyses as a function of lead time. <span class="todo">TODO: add model names, confirmed evaluation period, metrics, and results.</span>
+Machine-learning ocean forecasting systems learn from historical reanalyses, in which extreme events are under-represented by construction. This creates a structural blind spot: performance during an event cannot be inferred from average forecast skill alone. I evaluate data-driven systems on the Iberia–Biscay–Ireland and Mediterranean marine heatwave of late spring 2026. I characterise the event using the OSTIA sea-surface-temperature product and GLO12 analyses, detect marine heatwaves at each product's native resolution with the Hobday et al. (2016) method, and score data-driven forecasts and the physics-based GLO12 system against analyses as a function of lead time.
 
-<Figure src="images/research/extreme-events.svg" alt="Placeholder for maps and forecast evaluation plots from the late-spring 2026 marine heatwave study." caption="TODO: Replace with the marine heatwave characterisation and lead-time evaluation figure; add the final scientific caption and panel descriptions." />
-
-<p class="text-links"><span class="todo">TODO: Poster link</span></p>
-
-<p class="meta">Poster, IVTT 2026, Shanghai, November 2026. First author, with co-authors from Mercator Ocean International. <span class="todo">TODO: add the full author list.</span></p>
+<p class="meta">Poster, IVTT 2026, Shanghai, China, November 2026.</p>
 
 </section>
 
@@ -28,11 +22,11 @@ Machine-learning ocean forecasting systems learn from historical reanalyses, in 
 
 ## Super-resolution and downscaling of ocean fields
 
-This proof-of-concept study compares convolutional neural operators, diffusion models, and flow-matching methods for super-resolving regional ocean fields. The purpose is not to present a finished downscaling system, but to examine how these model families differ in the fine-scale structures they reconstruct and the errors they introduce. The comparison uses common regional inputs and evaluation conditions so that differences can be related to the models rather than to separate experimental pipelines. <span class="todo">TODO: add the region, variables, resolutions, dataset, metrics, and results.</span>
+This study compares operator learning and generative approaches to the super-resolution of ocean fields: Fourier and convolutional neural operators, diffusion models, and flow matching, benchmarked on common regional inputs so that differences can be attributed to the model families rather than to separate experimental pipelines. The aim is not a finished downscaling system but an understanding of how each family reconstructs fine-scale structure and what errors it introduces.
 
-<Figure src="images/research/super-resolution.svg" alt="Placeholder for side-by-side ocean super-resolution outputs from neural operator, diffusion, and flow-matching models." caption="TODO: Replace with a representative field, target, and matched outputs from each architecture; add the final scientific caption." />
+As part of this work I designed a gradient-based loss term that preserves sharp thermal fronts during neural-operator training, addressing the over-smoothing characteristic of models trained under a plain mean-squared-error objective.
 
-<p class="text-links"><span class="todo">TODO: Add paper, code, or demo links if they become available.</span></p>
+<p class="text-links"><a href="https://user-emboulaalam-740873-0.lab.dive.edito.eu/">OceanLens results</a></p>
 
 </section>
 
@@ -40,10 +34,16 @@ This proof-of-concept study compares convolutional neural operators, diffusion m
 
 ## Evaluation and operational deployment
 
-I contribute the measurement and delivery work needed to move machine-learning ocean models into operational use. I added marine-heatwave detection metrics to OceanBench, the open benchmarking framework for ocean forecasting, in pull request #309. I also built and deployed an on-demand inference service for GLONET, a global ocean forecasting model based on Fourier neural operators, on the EDITO platform so users can run forecasts directly; GLONET is also published by Mercator Ocean International on Hugging Face. OceanBench, GLONET, and EDITO are collective projects; my contributions here are the heatwave metrics and the inference service. <span class="todo">TODO: confirm the precise scope of the Hugging Face publication contribution.</span>
+Machine-learning ocean models only become useful once they can be measured and run by other people. I work on both sides of that at Mercator Ocean International.
 
-<Figure src="images/research/operations.svg" alt="Placeholder for the OceanBench marine heatwave metrics and the GLONET on-demand inference workflow." caption="TODO: Replace with an evaluation or inference workflow figure; identify each collective project and the components contributed by El-Mehdi Boulaalam." />
+On the measurement side, I added marine heatwave detection metrics to OceanBench, the open benchmarking framework for ocean forecasting models.
 
-<p class="text-links"><a href="https://github.com/mercator-ocean/oceanbench/pull/309">OceanBench pull request #309</a> · <a href="https://huggingface.co/mercator-ocean/GLONET">GLONET on Hugging Face</a> · <span class="todo">TODO: EDITO demo link</span></p>
+On the delivery side, I built `glonet-inference`, an on-demand inference service for GLONET — Mercator's neural global ocean forecasting system, based on Fourier neural operators — deployed on EDITO, the European Digital Twin of the Ocean. The service is containerised with Docker and orchestrated end to end: it retrieves initial conditions from Copernicus Marine, runs the forecast, and writes the outputs to S3 object storage, so that external users can run GLONET themselves. I also published the GLONET model and weights on Hugging Face, and built comparable inference processes for other machine-learning ocean forecasting systems — XiHe and WenHai — as part of a team effort to orchestrate learned ocean models on the platform.
+
+Separately, I co-developed GLONET-IBI, a regional configuration of GLONET for the Iberia–Biscay–Ireland area. It began at an internal Mercator hackathon, was extended with atmospheric forcing, and was derived from the global model through transfer learning and fine-tuning on HPC. It is now published in Mercator's AI Gallery.
+
+OceanBench, GLONET, GLONET-IBI and EDITO are collective projects; my own contributions are the heatwave metrics, the inference services, and the regional adaptation.
+
+<p class="text-links"><a href="https://github.com/mercator-ocean/oceanbench/pull/309">OceanBench pull request #309</a> · <a href="https://huggingface.co/mercator-ocean/GLONET">GLONET on Hugging Face</a> · <a href="https://glonet.lab.dive.edito.eu/#/on-demand-forecast">GLONET on-demand forecast</a></p>
 
 </section>

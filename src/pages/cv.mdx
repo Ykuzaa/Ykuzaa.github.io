@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
 title: CV
-description: "Curriculum vitae of El-Mehdi Boulaalam, AI Engineering apprentice at Mercator Ocean International."
+description: "Curriculum vitae of El-Mehdi Boulaalam, AI Engineer Apprentice at Mercator Ocean International."
 ---
 
 import { getCollection } from "astro:content";
@@ -13,39 +13,71 @@ export const publications = (await getCollection("publications")).sort(
 
 # Curriculum vitae
 
-<a class="download-link" href={`${import.meta.env.BASE_URL}cv.pdf`}>Download CV as PDF</a>
+<p class="affiliation">AI Engineer Apprentice, Mercator Ocean International · MSc student, ModIA</p>
+
+<p class="text-links"><a href="mailto:elmehdiboulaalam@gmail.com">Email</a> · <a href="https://github.com/Ykuzaa">GitHub</a> · <a href="https://www.linkedin.com/in/mehdiblm/">LinkedIn</a> · <a href="https://orcid.org/PLACEHOLDER-I-WILL-SUPPLY">ORCID</a></p>
 
 <section class="cv-section">
 
 ## Education
 
-### ModIA double-degree programme
+### MSc — ModIA (Modeling & Artificial Intelligence), double degree
 
-ENSEEIHT and INSA Toulouse · Expected graduation February 2028
+Toulouse INP-ENSEEIHT and INSA Toulouse, France · 2025–2028
 
-<p class="todo">TODO: Add degree titles, start date, selected coursework, and earlier education.</p>
+Machine-learning and applied-mathematics specialisation completed on an apprenticeship track. [Detailed coursework](/coursework/)
 
-</section>
+### Engineering programme — Applied Mathematics & Computer Science
 
-<section class="cv-section">
+Toulouse INP-ENSEEIHT, France · 2024–2025
 
-## Experience
+### Preparatory Classes (MP*)
 
-### AI Engineering Apprentice
-
-Mercator Ocean International, Toulouse, France · <span class="todo">TODO: start date</span>–present
-
-Machine learning for operational oceanography, including extreme-event evaluation, ocean-field super-resolution, benchmarking metrics, and model inference services.
-
-<p class="todo">TODO: Add concise, verified accomplishment bullets and any earlier experience.</p>
+Lycée d'Excellence de Benguérir, Morocco · 2022–2024
 
 </section>
 
 <section class="cv-section">
 
-## Publications & talks
+## Research experience
 
-{publications.map((publication) => <PublicationEntry publication={publication} headingLevel={3} />)}
+### AI Engineer Apprentice
+
+Mercator Ocean International, Toulouse, France · October 2025–present
+
+Machine learning for operational oceanography: extreme-event evaluation, operator-learning and generative approaches to super-resolution, benchmarking metrics, and operational inference services. Built `glonet-inference` on EDITO, contributed marine heatwave metrics to OceanBench, released GLONET on Hugging Face, and co-developed the regional GLONET-IBI configuration.
+
+Supervisors: Simon van Gennip, Quentin Gaudel, Anass El Aouni.
+
+</section>
+
+<section class="cv-section">
+
+## Publications & conference contributions
+
+{publications.map((publication) => <PublicationEntry publication={publication} headingLevel={3} showAbstract={false} />)}
+
+</section>
+
+<section class="cv-section">
+
+## Selected projects
+
+### TILDA Texture Defect Classification
+
+CNN and ResNet models for eight-category textile defect classification; ranked first in the ModIA Kaggle class competition. [Code](https://github.com/Ykuzaa/tilda-texture-classification)
+
+### Image Segmentation with CNNs and Stochastic Optimization
+
+Comparative study of SGD, Adam, and RMSProp for CNN- and U-Net-based segmentation.
+
+### Numerical Simulation of Coupled Heat Transfer
+
+Steady-state 2D finite-volume solver for conduction and convection across coupled solid and fluid domains with Joule heating.
+
+### Foodex — Object Detection for Food Images
+
+End-to-end YOLO11 training and evaluation pipeline for a four-class food detector. [Code](https://github.com/Ykuzaa/foodex)
 
 </section>
 
@@ -53,7 +85,10 @@ Machine learning for operational oceanography, including extreme-event evaluatio
 
 ## Technical skills
 
-<p class="todo">TODO: Add verified programming languages, machine-learning frameworks, scientific tools, data systems, and platforms.</p>
+<p><strong>Programming:</strong> Python, R, Java, C/C++, MATLAB<br />
+<strong>Machine learning:</strong> PyTorch, PyTorch Lightning, JAX, TensorFlow, scikit-learn<br />
+<strong>Scientific computing:</strong> xarray, NumPy, SciPy, Zarr, NetCDF, Copernicus Marine Toolbox<br />
+<strong>Infrastructure:</strong> Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC, Git/GitLab CI, Hugging Face, Linux</p>
 
 </section>
 
@@ -61,14 +96,22 @@ Machine learning for operational oceanography, including extreme-event evaluatio
 
 ## Languages
 
-<p class="todo">TODO: Add languages and proficiency levels.</p>
+Arabic (native) · French (fluent) · English (fluent)
 
 </section>
 
 <section class="cv-section">
 
-## Service
+## Certification
 
-<p class="todo">TODO: Add verified reviewing, teaching, mentoring, community, or institutional service.</p>
+Linguaskill Business — Level C2, Cambridge University Press & Assessment English, July 2026 (ID: LB0000009916)
+
+</section>
+
+<section class="cv-section">
+
+## Service & community
+
+Volunteer, Erasmus Student Network Toulouse: language café organiser and event coordinator for international students, 2025–present.
 
 </section>

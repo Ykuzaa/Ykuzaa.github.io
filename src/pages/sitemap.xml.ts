@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-const routes = ["", "research/", "publications/", "cv/", "contact/"];
+const routes = ["", "research/", "publications/", "cv/", "coursework/", "contact/"];
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL;

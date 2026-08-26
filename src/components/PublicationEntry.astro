@@ -4,9 +4,10 @@ import type { CollectionEntry } from "astro:content";
 interface Props {
   publication: CollectionEntry<"publications">;
   headingLevel?: 2 | 3;
+  showAbstract?: boolean;
 }
 
-const { publication, headingLevel = 2 } = Astro.props;
+const { publication, headingLevel = 2, showAbstract = true } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 ---
 
@@ -21,16 +22,22 @@ const Heading = `h${headingLevel}` as "h2" | "h3";
     ))}
   </p>
   <p class="publication-venue">
-    {publication.data.venue}, {publication.data.year}{publication.data.kind && <>. {publication.data.kind}</>}
+    {publication.data.venue}. {publication.data.kind && <>{publication.data.kind}.</>}
   </p>
   {publication.data.links.length > 0 && (
     <p class="text-links" aria-label={`Links for ${publication.data.title}`}>
       {publication.data.links.map((link, index) => (
         <>
           {index > 0 && <span aria-hidden="true"> · </span>}
-          {link.url ? <a href={link.url}>{link.label}</a> : <span>TODO: {link.label} link</span>}
+          <a href={link.url}>{link.label}</a>
         </>
       ))}
     </p>
+  )}
+  {showAbstract && publication.data.abstract.length > 0 && (
+    <details class="publication-abstract">
+      <summary>Abstract</summary>
+      {publication.data.abstract.map((paragraph) => <p>{paragraph}</p>)}
+    </details>
   )}
 </article>
