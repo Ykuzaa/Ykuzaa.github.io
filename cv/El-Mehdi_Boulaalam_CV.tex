@@ -1,0 +1,167 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\definecolor{marine}{RGB}{15,92,110}
+\definecolor{muted}{RGB}{80,80,80}
+\geometry{left=1.45cm,top=1.15cm,right=1.45cm,bottom=1.15cm}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=15pt,itemsep=1.5pt,topsep=3pt,parsep=0pt}
+\titlespacing{\section}{0pt}{7pt}{3pt}
+\titleformat{\section}{\large\bfseries\color{marine}}{}{0em}{}[\vspace{-3pt}\color{marine}\titlerule\vspace{2pt}]
+
+\newcommand{\cvitem}[4]{
+  \textbf{#1}\hfill\textcolor{muted}{\textit{#2}}\\
+  \textit{#3}\\
+  #4\vspace{4pt}
+}
+\newcommand{\cvitemshort}[3]{
+  \textbf{#1}\hfill\textcolor{muted}{\textit{#2}}\\
+  #3\vspace{4pt}
+}
+
+\begin{document}
+\begin{center}
+  {\LARGE\textbf{El-Mehdi BOULAALAM}}\\[3pt]
+  \textcolor{muted}{AI Engineer Apprentice, Mercator Ocean International --- MSc student, ModIA}\\[2pt]
+  \href{mailto:elmehdiboulaalam@gmail.com}{elmehdiboulaalam@gmail.com}
+  \;|\; +33\,7\,44\,27\,99\,30\\
+  \href{https://ykuzaa.github.io}{ykuzaa.github.io}
+  \;|\; \href{https://github.com/Ykuzaa}{github.com/Ykuzaa}
+  \;|\; \href{https://www.linkedin.com/in/mehdiblm/}{linkedin.com/in/mehdiblm}\\
+  \href{https://orcid.org/0009-0004-5578-9202}{ORCID: 0009-0004-5578-9202}
+\end{center}
+
+\section{Research Interests}
+\small
+Machine learning for the geosciences: \textbf{operator learning} for PDE-governed systems,
+\textbf{generative models} (diffusion and flow matching) for super-resolution and downscaling,
+and evaluation of learned forecasting systems under \textbf{distribution shift}, particularly
+extreme events under-represented in reanalysis training data. Also interested in the interface
+between \textbf{data assimilation} and deep learning.
+\normalsize
+
+\section{Research Experience}
+\cvitem{AI Engineer Apprentice}{Oct 2025 -- Present}
+{Mercator Ocean International, Toulouse, France}{
+\begin{itemize}
+  \item Evaluated data-driven ocean forecasting systems under \textbf{extreme distribution shift},
+  using the spring 2026 Iberia--Biscay--Ireland and Mediterranean marine heatwave as a case study:
+  Hobday et al.\ (2016) detection at native resolution, scored against OSTIA observations and
+  GLO12 analyses (poster, IVTT 2026, Shanghai).
+  \item Built \href{https://user-emboulaalam-740873-0.lab.dive.edito.eu/}{\textbf{OceanLens}},
+  comparing Fourier and convolutional neural operators, diffusion models, and flow matching for
+  ocean super-resolution on common regional inputs.
+  \item Designed a \textbf{gradient-based loss term} to preserve sharp thermal fronts during
+  neural-operator training, addressing over-smoothing under a plain mean-squared-error objective.
+  \item Contributed \textbf{marine heatwave detection metrics} to
+  \href{https://oceanbench.lab.dive.edito.eu/}{\textbf{OceanBench}}, the open benchmarking
+  framework for ocean forecasting models (NeurIPS 2025; PR \#309).
+  \item Built and deployed \texttt{\textbf{glonet-inference}}, an on-demand inference service for
+  GLONET on EDITO. Containerised with Docker and orchestrated end to end: automated retrieval of
+  initial conditions from Copernicus Marine, inference, and delivery to S3 object storage.
+  \item Released the \textbf{GLONET model and weights on Hugging Face}
+  (\texttt{mercator-ocean/GLONET}) for open access.
+  \item Built inference processes for \textbf{XiHe} and \textbf{WenHai} as part of a team effort
+  to orchestrate learned ocean forecasting systems on EDITO.
+  \item Co-developed \textbf{GLONET-IBI}, a regional GLONET configuration for the
+  Iberia--Biscay--Ireland area, extended with atmospheric forcing and derived from the global
+  model through transfer learning and HPC fine-tuning; published in
+  \href{https://my-ocean.dive.edito.eu/viewer/expert?view=catalogue\&cat=aiGallery}
+  {Mercator's AI Gallery}.
+\end{itemize}
+\textit{Supervisors: Simon van Gennip, Quentin Gaudel, Anass El Aouni}
+}
+
+\section{Publications \& Conference Contributions}
+\cvitemshort{Evaluation of machine learning-based ocean forecasting systems for extreme marine
+events: the IBI--Mediterranean marine heatwave of spring 2026}{2026}{
+\textbf{Boulaalam, E.-M.}, Gauvin, F., van Gennip, S., El Aouni, A., Cailleau, S.,
+Colonnette, L., Gaudel, Q., Li, L., Souchard, J.\\
+\textit{Poster --- IVTT 2026, Shanghai, China, November 2026}
+}
+
+\section{Education}
+\cvitem{MSc --- ModIA (Modeling \& Artificial Intelligence), double degree}{2025 -- 2028}
+{Toulouse INP-ENSEEIHT \& INSA Toulouse, France}{
+\begin{itemize}
+  \item Core coursework: Continuous \& Stochastic Optimization, Numerical Methods for PDEs,
+  Data Assimilation, High-Performance Scientific Computing, Deep Learning, Signal Processing,
+  Design of Experiments \& Surrogate Models, Physics-Constrained Learning.
+  \item Apprenticeship track: research at Mercator Ocean International in parallel with coursework.
+\end{itemize}
+}
+
+\cvitemshort{Engineering programme --- Applied Mathematics \& Computer Science}{2024 -- 2025}{
+Toulouse INP-ENSEEIHT, France
+}
+
+\cvitemshort{Preparatory Classes (MP*)}{2022 -- 2024}{
+Lycée d'Excellence de Benguérir, Morocco --- selective national preparatory programme\\
+Intensive mathematics, physics, and computer science
+}
+
+\newpage
+\section{Selected Projects}
+\cvitemshort{\href{https://github.com/Ykuzaa/tilda-texture-classification}
+{TILDA Texture Defect Classification}}{2026}{
+\textit{PyTorch --- supervised by Prof. Sixin Zhang, Toulouse INP-ENSEEIHT}\\
+CNN and ResNet models classifying grayscale textile images into eight defect categories;
+\textbf{ranked 1st} in the ModIA Kaggle class competition.
+}
+
+\cvitemshort{\href{https://github.com/Ykuzaa/Image-Segmentation-by-Neural-Networks}
+{Image Segmentation with CNNs and Stochastic Optimization}}{2025}{
+\textit{PyTorch --- supervised by Prof. Pierre Weiss, INSA Toulouse}\\
+Comparative study of SGD, Adam, and RMSProp for CNN- and U-Net-based segmentation; analysis
+of hyperparameter effects on convergence.
+}
+
+\cvitemshort{\href{https://github.com/Ykuzaa/ThermalFlow-PDE-Solver}
+{Numerical Simulation of Coupled Heat Transfer}}{2025}{
+\textit{Python}\\
+Steady-state 2D finite-volume solver across coupled solid and fluid domains with Joule heating.
+\href{https://ykuzaa.github.io/reports/coupled-heat-transfer-edo.pdf}{Project report}.
+}
+
+\cvitemshort{\href{https://github.com/Ykuzaa/foodex}
+{Foodex --- Object Detection for Food Images}}{2026}{
+\textit{Python, YOLO11}\\
+End-to-end training pipeline for a four-class food detector, with dataset configuration,
+training notebook, and reproducible evaluation report.
+}
+
+\cvitemshort{Hackathon AI for Impact --- Terr-IA-toires}{2025}{
+\textit{Python, team project}\\
+Thirty-hour challenge with La Mêlée Numérique and industrial partners; prototype developed
+and defended before an expert jury.
+}
+
+\section{Technical Skills}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\textbf{Programming:} & Python, R, Java, C/C++, MATLAB \\
+\textbf{ML / SciML:} & PyTorch, PyTorch Lightning, JAX, TensorFlow, scikit-learn \\
+\textbf{Scientific computing:} & xarray, NumPy, SciPy, Zarr, NetCDF, Copernicus Marine Toolbox \\
+\textbf{Infrastructure:} & Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC,
+Git/GitLab CI, Hugging Face, Linux \\
+\textbf{Domains:} & Operator learning, generative models, super-resolution, data assimilation,
+stochastic optimisation, operational oceanography \\
+\end{tabularx}
+
+\section{Certification}
+\textbf{Linguaskill Business --- Level C2}, Cambridge University Press \& Assessment English,
+July 2026 \textcolor{muted}{(ID: LB0000009916)}
+
+\section{Service \& Community}
+Volunteer, \textbf{Erasmus Student Network Toulouse}: language café organiser and event
+coordinator for international students (2025 -- present).
+
+\end{document}

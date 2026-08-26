@@ -4,7 +4,7 @@ title: Research
 description: "Research on extreme-event forecasting, ocean super-resolution, and operational evaluation by El-Mehdi Boulaalam."
 ---
 
-import AssetPlaceholder from "../components/AssetPlaceholder.astro";
+export const base = import.meta.env.BASE_URL;
 
 # Research
 
@@ -15,7 +15,10 @@ import AssetPlaceholder from "../components/AssetPlaceholder.astro";
 ## Extreme events in data-driven ocean forecasting
 
 <div class="research-opening">
-  <AssetPlaceholder variant="research" label="Extreme events figure" description="Placeholder for a marine heatwave map and lead-time skill figure" />
+  <figure class="research-figure">
+    <img src={`${base}images/research/extreme-events.png`} alt="Marine heatwave research visual" width="485" height="494" />
+    <figcaption>Marine heatwave evaluation.</figcaption>
+  </figure>
   <p>Machine-learning ocean forecasting systems learn from historical reanalyses, in which extreme events are under-represented by construction. This creates a structural blind spot: performance during an event cannot be inferred from average forecast skill alone. I evaluate data-driven systems on the Iberia–Biscay–Ireland and Mediterranean marine heatwave of late spring 2026. I characterise the event using the OSTIA sea-surface-temperature product and GLO12 analyses, detect marine heatwaves at each product's native resolution with the Hobday et al. (2016) method, and score data-driven forecasts and the physics-based GLO12 system against analyses as a function of lead time.</p>
 </div>
 
@@ -28,7 +31,10 @@ import AssetPlaceholder from "../components/AssetPlaceholder.astro";
 ## Super-resolution and downscaling of ocean fields
 
 <div class="research-opening">
-  <AssetPlaceholder variant="research" label="Super-resolution figure" description="Placeholder for matched ocean super-resolution model outputs" />
+  <figure class="research-figure">
+    <img src={`${base}images/research/super-resolution.png`} alt="OceanLens super-resolution comparison visual" width="676" height="369" />
+    <figcaption>OceanLens model comparison.</figcaption>
+  </figure>
   <p>This study compares operator learning and generative approaches to the super-resolution of ocean fields: Fourier and convolutional neural operators, diffusion models, and flow matching, benchmarked on common regional inputs so that differences can be attributed to the model families rather than to separate experimental pipelines. The aim is not a finished downscaling system but an understanding of how each family reconstructs fine-scale structure and what errors it introduces.</p>
 </div>
 
@@ -43,18 +49,21 @@ As part of this work I designed a gradient-based loss term that preserves sharp 
 ## Evaluation and operational deployment
 
 <div class="research-opening">
-  <AssetPlaceholder variant="research" label="Deployment figure" description="Placeholder for the GLONET inference and delivery workflow" />
+  <figure class="research-figure">
+    <img src={`${base}images/research/deployment.png`} alt="GLONET operational forecasting visual" width="864" height="863" />
+    <figcaption>GLONET operational deployment.</figcaption>
+  </figure>
   <p>Machine-learning ocean models only become useful once they can be measured and run by other people. I work on both sides of that at Mercator Ocean International.</p>
 </div>
 
-On the measurement side, I added marine heatwave detection metrics to OceanBench, the open benchmarking framework for ocean forecasting models.
+On the measurement side, I added marine heatwave detection metrics to [OceanBench](https://oceanbench.lab.dive.edito.eu/), the open benchmarking framework for ocean forecasting models ([NeurIPS 2025](https://neurips.cc/virtual/2025/loc/san-diego/poster/121394)).
 
 On the delivery side, I built `glonet-inference`, an on-demand inference service for GLONET — Mercator's neural global ocean forecasting system, based on Fourier neural operators — deployed on EDITO, the European Digital Twin of the Ocean. The service is containerised with Docker and orchestrated end to end: it retrieves initial conditions from Copernicus Marine, runs the forecast, and writes the outputs to S3 object storage, so that external users can run GLONET themselves. I also published the GLONET model and weights on Hugging Face, and built comparable inference processes for other machine-learning ocean forecasting systems — XiHe and WenHai — as part of a team effort to orchestrate learned ocean models on the platform.
 
-Separately, I co-developed GLONET-IBI, a regional configuration of GLONET for the Iberia–Biscay–Ireland area. It began at an internal Mercator hackathon, was extended with atmospheric forcing, and was derived from the global model through transfer learning and fine-tuning on HPC. It is now published in Mercator's AI Gallery.
+Separately, I co-developed GLONET-IBI, a regional configuration of GLONET for the Iberia–Biscay–Ireland area. It began at an internal Mercator hackathon, was extended with atmospheric forcing, and was derived from the global model through transfer learning and fine-tuning on HPC. It is now published in [Mercator's AI Gallery](https://my-ocean.dive.edito.eu/viewer/expert?view=catalogue&cat=aiGallery).
 
-OceanBench, GLONET, GLONET-IBI and EDITO are collective projects; my own contributions are the heatwave metrics, the inference services, and the regional adaptation.
+[OceanBench](https://oceanbench.lab.dive.edito.eu/), GLONET, GLONET-IBI and EDITO are collective projects; my own contributions are the heatwave metrics, the inference services, and the regional adaptation.
 
-<p class="text-links"><a href="https://github.com/mercator-ocean/oceanbench/pull/309">OceanBench pull request #309</a> · <a href="https://huggingface.co/mercator-ocean/GLONET">GLONET on Hugging Face</a> · <a href="https://glonet.lab.dive.edito.eu/#/on-demand-forecast">GLONET on-demand forecast</a></p>
+<p class="text-links"><a href="https://oceanbench.lab.dive.edito.eu/">OceanBench</a> (<a href="https://neurips.cc/virtual/2025/loc/san-diego/poster/121394">NeurIPS 2025</a>) · <a href="https://github.com/mercator-ocean/oceanbench/pull/309">Pull request #309</a> · <a href="https://huggingface.co/mercator-ocean/GLONET">GLONET on Hugging Face</a> · <a href="https://glonet.lab.dive.edito.eu/#/on-demand-forecast">GLONET on-demand forecast</a> · <a href="https://my-ocean.dive.edito.eu/viewer/expert?view=catalogue&amp;cat=aiGallery">AI Gallery</a></p>
 
 </section>
