@@ -3,42 +3,155 @@ layout: ../layouts/MarkdownLayout.astro
 description: "El-Mehdi Boulaalam applies machine learning to operational ocean forecasting at Mercator Ocean International."
 ---
 
+import { getCollection } from "astro:content";
+import AssetPlaceholder from "../components/AssetPlaceholder.astro";
+import PublicationEntry from "../components/PublicationEntry.astro";
+
 export const base = import.meta.env.BASE_URL;
+export const publication = (await getCollection("publications")).sort(
+  (a, b) => b.data.year - a.data.year || (b.data.month ?? 0) - (a.data.month ?? 0),
+)[0];
 
-# El-Mehdi Boulaalam
+<section class="home-intro">
 
-<p class="affiliation">AI Engineering apprentice, Mercator Ocean International · ModIA double-degree programme, ENSEEIHT and INSA Toulouse</p>
+<AssetPlaceholder variant="profile" label="Profile photograph" description="Placeholder for El-Mehdi Boulaalam's profile photograph" />
 
-I study how machine-learning forecasting systems represent ocean dynamics, especially when the conditions of greatest scientific and operational interest are rare in their training data. My current work evaluates data-driven ocean forecasts during marine heatwaves and compares their behaviour with physics-based systems across lead times. I also explore neural approaches to super-resolution and contribute evaluation methods and inference tooling that make ocean models easier to assess and use. Across these projects, I am interested in connecting model design with physically meaningful, reproducible evaluation.
+<div class="home-intro__text">
 
-<p class="text-links"><a href="mailto:elmehdiboulaalam@gmail.com">Email</a> · <a href="https://github.com/Ykuzaa">GitHub</a> · <a href="https://www.linkedin.com/in/mehdiblm/">LinkedIn</a> · <a href="https://orcid.org/PLACEHOLDER-I-WILL-SUPPLY">ORCID</a></p>
+<h1 id="home-name">El-Mehdi Boulaalam</h1>
 
-<section class="home-research">
+<p class="affiliation">AI Engineer Apprentice, Mercator Ocean International · ModIA, Toulouse INP-ENSEEIHT and INSA Toulouse</p>
+
+<p class="positioning">Machine learning for operational oceanography and geosciences.</p>
+
+<p class="text-links"><a href="mailto:elmehdiboulaalam@gmail.com">Email</a> · <a href="https://github.com/Ykuzaa">GitHub</a> · <a href="https://www.linkedin.com/in/mehdiblm/">LinkedIn</a> · <a href="https://orcid.org/0009-0004-5578-9202">ORCID</a></p>
+
+</div>
+
+</section>
+
+<section class="affiliation-logos" aria-label="Institutional affiliations">
+  <a href="https://www.mercator-ocean.eu/" aria-label="Mercator Ocean International">
+    <AssetPlaceholder variant="logo" label="Mercator Ocean International" description="Placeholder for the Mercator Ocean International logo" />
+  </a>
+  <a href="https://www.enseeiht.fr/" aria-label="Toulouse INP-ENSEEIHT">
+    <AssetPlaceholder variant="logo" label="Toulouse INP-ENSEEIHT" description="Placeholder for the Toulouse INP-ENSEEIHT logo" />
+  </a>
+  <a href="https://www.insa-toulouse.fr/" aria-label="INSA Toulouse">
+    <AssetPlaceholder variant="logo" label="INSA Toulouse" description="Placeholder for the INSA Toulouse logo" />
+  </a>
+</section>
+
+<section class="home-about home-section">
+
+## About
+
+I study how machine-learning forecasting systems represent ocean dynamics, especially when scientifically and operationally important conditions are rare in their training data. Across these projects, I connect model design with physically meaningful, reproducible evaluation.
+
+</section>
+
+<section class="home-section home-section--dense">
+
+## Research interests
+
+<p class="keyword-line">operator learning, generative models for super-resolution, data assimilation, extreme events and distribution shift, operational deployment of ML forecasting systems</p>
+
+</section>
+
+<section class="home-section home-section--dense">
 
 ## Research
 
-<div class="research-summary">
+<div class="home-research-list">
+
+<article class="home-research-item">
+  <AssetPlaceholder variant="thumbnail" label="Extreme events" description="Placeholder for an extreme-event research thumbnail" />
+  <div>
 
 ### Extreme events in data-driven ocean forecasting
 
-Evaluating whether learned ocean models remain reliable when marine heatwaves move conditions beyond the distributions represented in training data. <a href={`${base}research/#extreme-events`}>Research details</a>
+Structural blind spots in learned forecasts during marine heatwaves. <a href={`${base}research/#extreme-events`}>Research details</a>
 
-</div>
+  </div>
+</article>
 
-<div class="research-summary">
+<article class="home-research-item">
+  <AssetPlaceholder variant="thumbnail" label="Super-resolution" description="Placeholder for an ocean super-resolution research thumbnail" />
+  <div>
 
 ### Super-resolution and downscaling of ocean fields
 
-Comparing neural operators, diffusion models, and flow matching through the fine-scale structures they recover from regional ocean fields. <a href={`${base}research/#super-resolution`}>Research details</a>
+Neural operators, diffusion models, and flow matching for fine-scale structure. <a href={`${base}research/#super-resolution`}>Research details</a>
 
-</div>
+  </div>
+</article>
 
-<div class="research-summary">
+<article class="home-research-item">
+  <AssetPlaceholder variant="thumbnail" label="Deployment" description="Placeholder for an operational deployment research thumbnail" />
+  <div>
 
 ### Evaluation and operational deployment
 
-Building metrics and inference tools that make machine-learning ocean forecasting systems measurable and usable beyond model development. <a href={`${base}research/#operations`}>Research details</a>
+Metrics and inference services that make learned ocean models usable. <a href={`${base}research/#operations`}>Research details</a>
+
+  </div>
+</article>
 
 </div>
+
+</section>
+
+<section class="home-section home-section--dense">
+
+## Publications
+
+<PublicationEntry publication={publication} headingLevel={3} showAbstract={false} />
+
+<p class="section-link"><a href={`${base}publications/`}>View abstract</a></p>
+
+</section>
+
+<section class="home-section home-section--dense">
+
+## Code & software
+
+<dl class="software-list">
+  <div><dt><a href="https://github.com/mercator-ocean/oceanbench/pull/309">OceanBench</a></dt><dd>Marine heatwave detection metrics, pull request #309</dd></div>
+  <div><dt><a href="https://huggingface.co/mercator-ocean/GLONET">GLONET</a></dt><dd>Model and weights on Hugging Face</dd></div>
+  <div><dt><a href="https://glonet.lab.dive.edito.eu/#/on-demand-forecast">GLONET on-demand forecast</a></dt><dd>Inference service on EDITO</dd></div>
+  <div><dt><a href="https://user-emboulaalam-740873-0.lab.dive.edito.eu/">OceanLens</a></dt><dd>Super-resolution architecture comparison and results</dd></div>
+  <div><dt><a href="https://github.com/Ykuzaa/tilda-texture-classification">TILDA texture classification</a></dt><dd>Textile defect classification</dd></div>
+  <div><dt><a href="https://github.com/Ykuzaa/foodex">Foodex</a></dt><dd>YOLO11 object detection pipeline</dd></div>
+</dl>
+
+</section>
+
+<section class="home-section home-section--dense">
+
+## Education
+
+<div class="education-list">
+  <p><strong>ModIA double degree</strong><span>Toulouse INP-ENSEEIHT & INSA Toulouse</span><span>2025–2028</span></p>
+  <p><strong>Applied Mathematics & Computer Science</strong><span>Toulouse INP-ENSEEIHT</span><span>2024–2025</span></p>
+  <p><strong>Preparatory Classes (MP*)</strong><span>Lycée d'Excellence de Benguérir</span><span>2022–2024</span></p>
+</div>
+
+<p class="section-link"><a href={`${base}coursework/`}>Detailed coursework</a></p>
+
+</section>
+
+<section class="home-section home-section--dense compact-meta">
+
+## Certification
+
+<p>Linguaskill Business C2 (Cambridge, 2026)</p>
+
+</section>
+
+<section class="home-section home-section--dense compact-meta">
+
+## Contact
+
+<p><a href="mailto:elmehdiboulaalam@gmail.com">elmehdiboulaalam@gmail.com</a> · Mercator Ocean International</p>
 
 </section>

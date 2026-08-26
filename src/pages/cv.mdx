@@ -15,7 +15,9 @@ export const publications = (await getCollection("publications")).sort(
 
 <p class="affiliation">AI Engineer Apprentice, Mercator Ocean International · MSc student, ModIA</p>
 
-<p class="text-links"><a href="mailto:elmehdiboulaalam@gmail.com">Email</a> · <a href="https://github.com/Ykuzaa">GitHub</a> · <a href="https://www.linkedin.com/in/mehdiblm/">LinkedIn</a> · <a href="https://orcid.org/PLACEHOLDER-I-WILL-SUPPLY">ORCID</a></p>
+<p class="text-links"><a href="mailto:elmehdiboulaalam@gmail.com">Email</a> · <a href="https://github.com/Ykuzaa">GitHub</a> · <a href="https://www.linkedin.com/in/mehdiblm/">LinkedIn</a> · <a href="https://orcid.org/0009-0004-5578-9202">ORCID</a></p>
+
+<a class="download-link" href={`${import.meta.env.BASE_URL}cv.pdf`}>Download CV as PDF</a>
 
 <section class="cv-section">
 
@@ -45,7 +47,13 @@ Lycée d'Excellence de Benguérir, Morocco · 2022–2024
 
 Mercator Ocean International, Toulouse, France · October 2025–present
 
-Machine learning for operational oceanography: extreme-event evaluation, operator-learning and generative approaches to super-resolution, benchmarking metrics, and operational inference services. Built `glonet-inference` on EDITO, contributed marine heatwave metrics to OceanBench, released GLONET on Hugging Face, and co-developed the regional GLONET-IBI configuration.
+- Evaluated data-driven ocean forecasting systems under extreme distribution shift using the spring 2026 Iberia–Biscay–Ireland and Mediterranean marine heatwave as a case study.
+- Built OceanLens, comparing Fourier and convolutional neural operators, diffusion models, and flow matching for ocean super-resolution; designed a gradient-based loss term to preserve sharp thermal fronts.
+- Contributed marine heatwave detection metrics to OceanBench, the open benchmarking framework for ocean forecasting models.
+- Built and deployed `glonet-inference` on EDITO, including automated initial-condition retrieval from Copernicus Marine, forecast inference, and output delivery to S3 object storage.
+- Published the GLONET model and weights on Hugging Face for open access.
+- Built inference processes for XiHe and WenHai as part of a team effort to orchestrate learned ocean models on EDITO.
+- Co-developed GLONET-IBI with atmospheric forcing, transfer learning, and HPC fine-tuning; the regional configuration is published in Mercator's AI Gallery.
 
 Supervisors: Simon van Gennip, Quentin Gaudel, Anass El Aouni.
 
@@ -89,14 +97,6 @@ End-to-end YOLO11 training and evaluation pipeline for a four-class food detecto
 <strong>Machine learning:</strong> PyTorch, PyTorch Lightning, JAX, TensorFlow, scikit-learn<br />
 <strong>Scientific computing:</strong> xarray, NumPy, SciPy, Zarr, NetCDF, Copernicus Marine Toolbox<br />
 <strong>Infrastructure:</strong> Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC, Git/GitLab CI, Hugging Face, Linux</p>
-
-</section>
-
-<section class="cv-section">
-
-## Languages
-
-Arabic (native) · French (fluent) · English (fluent)
 
 </section>
 

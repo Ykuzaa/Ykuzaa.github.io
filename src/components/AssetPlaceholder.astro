@@ -1,0 +1,13 @@
+---
+interface Props {
+  label: string;
+  variant: "profile" | "logo" | "thumbnail" | "research";
+  description?: string;
+}
+
+const { label, variant, description = `${label} placeholder` } = Astro.props;
+---
+
+<div class:list={["asset-placeholder", `asset-placeholder--${variant}`]} role="img" aria-label={description}>
+  <span>{label}</span>
+</div>

@@ -28,6 +28,7 @@ npm run preview
 - CV: `src/pages/cv.mdx`
 - Coursework annex: `src/pages/coursework.mdx`
 - Contact: `src/pages/contact.mdx`
+- Asset placeholders: `src/components/AssetPlaceholder.astro`
 - Navigation and site name: `src/components/Header.astro`
 - Page metadata and social tags: `src/layouts/BaseLayout.astro`
 - Colours, typography, spacing, and responsive rules: `src/styles/global.css`
@@ -61,19 +62,22 @@ The Publications and CV pages both load this collection and sort it in reverse c
 
 ## Outstanding material
 
-- ORCID identifier: replace `PLACEHOLDER-I-WILL-SUPPLY` on the Home and CV pages.
-- Extreme-event figure: 1600 px wide PNG showing an OSTIA or GLO12 peak SST-anomaly map beside a lead-time skill plot.
-- Super-resolution figure: 1600 px wide PNG with matched low-resolution input, ground truth, and one output per architecture on a shared colour scale.
-- Deployment figure: 1600 px wide PNG showing the GLONET on-demand interface or the request-to-output workflow.
+- Profile photograph: `public/images/profile.jpg`, square crop, at least 800 x 800 px.
+- Mercator Ocean International logo: `public/images/logos/mercator-ocean.svg`, transparent background.
+- Toulouse INP-ENSEEIHT logo: `public/images/logos/enseeiht.svg`, transparent background.
+- INSA Toulouse logo: `public/images/logos/insa-toulouse.svg`, transparent background.
+- Extreme-event research image: `public/images/research/extreme-events.png`, 1600 px wide, 8:5 aspect ratio, showing an OSTIA or GLO12 peak SST-anomaly map beside a lead-time skill plot.
+- Super-resolution research image: `public/images/research/super-resolution.png`, 1600 px wide, 8:5 aspect ratio, with matched low-resolution input, ground truth, and one output per architecture on a shared colour scale.
+- Deployment research image: `public/images/research/deployment.png`, 1600 px wide, 8:5 aspect ratio, showing the GLONET on-demand interface or request-to-output workflow.
+- Compiled academic CV: replace the valid placeholder at `public/cv.pdf` with the current LaTeX output.
 - IVTT poster PDF, after November 2026.
-- Compiled `public/cv.pdf` from the current academic LaTeX source; restore the CV download link when this file is supplied.
 - Full official name of the IVTT venue; replace the acronym on first mention once confirmed.
 
-Keep the editable source for every research figure. Each published figure also needs alt text and a caption that can stand alone.
+The labelled asset blocks are rendered by `src/components/AssetPlaceholder.astro`. Replace them with semantic `img` elements when the files arrive, retaining descriptive alt text. Keep the editable source for every research figure and add a caption that can stand alone.
 
 ## GitHub Pages deployment
 
-The workflow at `.github/workflows/deploy.yml` builds and deploys pushes to `main`. The repository is intended to be named `Ykuzaa.github.io`, producing the root URL `https://ykuzaa.github.io`.
+The workflow at `.github/workflows/deploy.yml` builds and deploys pushes to `main`. The repository is named `Ykuzaa.github.io`, producing the root URL `https://ykuzaa.github.io`.
 
 For a custom domain later, set these GitHub Actions repository variables:
 

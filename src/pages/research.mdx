@@ -4,6 +4,8 @@ title: Research
 description: "Research on extreme-event forecasting, ocean super-resolution, and operational evaluation by El-Mehdi Boulaalam."
 ---
 
+import AssetPlaceholder from "../components/AssetPlaceholder.astro";
+
 # Research
 
 <p class="page-intro">My research focuses on how data-driven ocean models behave under scientifically important conditions, and on the evaluation and infrastructure needed to use them responsibly.</p>
@@ -12,7 +14,10 @@ description: "Research on extreme-event forecasting, ocean super-resolution, and
 
 ## Extreme events in data-driven ocean forecasting
 
-Machine-learning ocean forecasting systems learn from historical reanalyses, in which extreme events are under-represented by construction. This creates a structural blind spot: performance during an event cannot be inferred from average forecast skill alone. I evaluate data-driven systems on the Iberia–Biscay–Ireland and Mediterranean marine heatwave of late spring 2026. I characterise the event using the OSTIA sea-surface-temperature product and GLO12 analyses, detect marine heatwaves at each product's native resolution with the Hobday et al. (2016) method, and score data-driven forecasts and the physics-based GLO12 system against analyses as a function of lead time.
+<div class="research-opening">
+  <AssetPlaceholder variant="research" label="Extreme events figure" description="Placeholder for a marine heatwave map and lead-time skill figure" />
+  <p>Machine-learning ocean forecasting systems learn from historical reanalyses, in which extreme events are under-represented by construction. This creates a structural blind spot: performance during an event cannot be inferred from average forecast skill alone. I evaluate data-driven systems on the Iberia–Biscay–Ireland and Mediterranean marine heatwave of late spring 2026. I characterise the event using the OSTIA sea-surface-temperature product and GLO12 analyses, detect marine heatwaves at each product's native resolution with the Hobday et al. (2016) method, and score data-driven forecasts and the physics-based GLO12 system against analyses as a function of lead time.</p>
+</div>
 
 <p class="meta">Poster, IVTT 2026, Shanghai, China, November 2026.</p>
 
@@ -22,7 +27,10 @@ Machine-learning ocean forecasting systems learn from historical reanalyses, in 
 
 ## Super-resolution and downscaling of ocean fields
 
-This study compares operator learning and generative approaches to the super-resolution of ocean fields: Fourier and convolutional neural operators, diffusion models, and flow matching, benchmarked on common regional inputs so that differences can be attributed to the model families rather than to separate experimental pipelines. The aim is not a finished downscaling system but an understanding of how each family reconstructs fine-scale structure and what errors it introduces.
+<div class="research-opening">
+  <AssetPlaceholder variant="research" label="Super-resolution figure" description="Placeholder for matched ocean super-resolution model outputs" />
+  <p>This study compares operator learning and generative approaches to the super-resolution of ocean fields: Fourier and convolutional neural operators, diffusion models, and flow matching, benchmarked on common regional inputs so that differences can be attributed to the model families rather than to separate experimental pipelines. The aim is not a finished downscaling system but an understanding of how each family reconstructs fine-scale structure and what errors it introduces.</p>
+</div>
 
 As part of this work I designed a gradient-based loss term that preserves sharp thermal fronts during neural-operator training, addressing the over-smoothing characteristic of models trained under a plain mean-squared-error objective.
 
@@ -34,7 +42,10 @@ As part of this work I designed a gradient-based loss term that preserves sharp 
 
 ## Evaluation and operational deployment
 
-Machine-learning ocean models only become useful once they can be measured and run by other people. I work on both sides of that at Mercator Ocean International.
+<div class="research-opening">
+  <AssetPlaceholder variant="research" label="Deployment figure" description="Placeholder for the GLONET inference and delivery workflow" />
+  <p>Machine-learning ocean models only become useful once they can be measured and run by other people. I work on both sides of that at Mercator Ocean International.</p>
+</div>
 
 On the measurement side, I added marine heatwave detection metrics to OceanBench, the open benchmarking framework for ocean forecasting models.
 
