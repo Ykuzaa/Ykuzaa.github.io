@@ -74,7 +74,8 @@ between \textbf{data assimilation} and deep learning.
   to orchestrate learned ocean forecasting systems on EDITO.
   \item Co-developed \textbf{GLONET-IBI}, a regional GLONET configuration for the
   Iberia--Biscay--Ireland area, extended with atmospheric forcing and derived from the global
-  model through transfer learning and HPC fine-tuning; published in
+  model through transfer learning and data-parallel fine-tuning on CUDA-enabled NVIDIA H100 GPUs
+  in a Slurm-managed HPC environment; published in
   \href{https://my-ocean.dive.edito.eu/viewer/expert?view=catalogue\&cat=aiGallery}
   {Mercator's AI Gallery}.
 \end{itemize}
@@ -150,8 +151,8 @@ and defended before an expert jury.
 \textbf{Programming:} & Python, R, Java, C/C++, MATLAB \\
 \textbf{ML / SciML:} & PyTorch, PyTorch Lightning, JAX, TensorFlow, scikit-learn \\
 \textbf{Scientific computing:} & xarray, NumPy, SciPy, Zarr, NetCDF, Copernicus Marine Toolbox \\
-\textbf{Infrastructure:} & Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC,
-Git/GitLab CI, Hugging Face, Linux \\
+\textbf{Infrastructure:} & Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC, CUDA,
+NVIDIA H100 GPUs, data-parallel training, Git/GitLab CI, Hugging Face, Linux \\
 \textbf{Domains:} & Operator learning, generative models, super-resolution, data assimilation,
 stochastic optimisation, operational oceanography \\
 \end{tabularx}

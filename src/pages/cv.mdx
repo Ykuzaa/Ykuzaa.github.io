@@ -53,7 +53,7 @@ Mercator Ocean International, Toulouse, France · October 2025–present
 - Built and deployed `glonet-inference` on EDITO, including automated initial-condition retrieval from Copernicus Marine, forecast inference, and output delivery to S3 object storage.
 - Published the GLONET model and weights on Hugging Face for open access.
 - Built inference processes for XiHe and WenHai as part of a team effort to orchestrate learned ocean models on EDITO.
-- Co-developed GLONET-IBI with atmospheric forcing, transfer learning, and HPC fine-tuning; the regional configuration is published in [Mercator's AI Gallery](https://my-ocean.dive.edito.eu/viewer/expert?view=catalogue&cat=aiGallery).
+- Co-developed GLONET-IBI with atmospheric forcing and transfer learning; fine-tuned the model with data parallelism on CUDA-enabled NVIDIA H100 GPUs in a Slurm-managed HPC environment. The regional configuration is published in [Mercator's AI Gallery](https://my-ocean.dive.edito.eu/viewer/expert?view=catalogue&cat=aiGallery).
 
 Supervisors: Simon van Gennip, Quentin Gaudel, Anass El Aouni.
 
@@ -96,7 +96,7 @@ End-to-end YOLO11 training and evaluation pipeline for a four-class food detecto
 <p><strong>Programming:</strong> Python, R, Java, C/C++, MATLAB<br />
 <strong>Machine learning:</strong> PyTorch, PyTorch Lightning, JAX, TensorFlow, scikit-learn<br />
 <strong>Scientific computing:</strong> xarray, NumPy, SciPy, Zarr, NetCDF, Copernicus Marine Toolbox<br />
-<strong>Infrastructure:</strong> Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC, Git/GitLab CI, Hugging Face, Linux</p>
+<strong>Infrastructure:</strong> Docker, Kubernetes, S3/MinIO, Slurm, distributed HPC, CUDA, NVIDIA H100 GPUs, data-parallel training, Git/GitLab CI, Hugging Face, Linux</p>
 
 </section>
 
